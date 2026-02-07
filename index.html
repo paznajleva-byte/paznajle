@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paz Najle - Contenido Audiovisual & Comunicación Digital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #1a1a1a;
+            --color-accent: #d4af37;
+            --color-secondary: #6b4e71;
+            --color-bg: #fdfbf7;
+            --color-text: #2a2a2a;
+            --color-text-light: #6a6a6a;
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Work Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 2rem;
+            background: linear-gradient(135deg, #fdfbf7 0%, #f5f1e8 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(107, 78, 113, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            z-index: 1;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-label {
+            font-size: 0.85rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--color-secondary);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.2s forwards;
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 7vw, 5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            color: var(--color-primary);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.4s forwards;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: var(--color-text-light);
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.6s forwards;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.8s forwards;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            font-weight: 500;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            font-size: 0.95rem;
+            letter-spacing: 0.05em;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: var(--color-bg);
+        }
+
+        .btn-primary:hover {
+            background: var(--color-secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--color-primary);
+            color: var(--color-primary);
+            background: transparent;
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-primary);
+            color: var(--color-bg);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 4rem;
+            text-align: center;
+        }
+
+        .section-label {
+            font-size: 0.8rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .section-description {
+            font-size: 1.1rem;
+            color: var(--color-text-light);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Experience Timeline */
+        .experience-grid {
+            display: grid;
+            gap: 3rem;
+        }
+
+        .experience-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 4px;
+            border-left: 4px solid var(--color-accent);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .experience-card:nth-child(1) { animation-delay: 0.1s; }
+        .experience-card:nth-child(2) { animation-delay: 0.2s; }
+        .experience-card:nth-child(3) { animation-delay: 0.3s; }
+        .experience-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .experience-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .experience-role {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        .experience-period {
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+            font-weight: 500;
+        }
+
+        .experience-company {
+            font-size: 1rem;
+            color: var(--color-secondary);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .experience-description {
+            color: var(--color-text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .experience-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            padding: 0.4rem 1rem;
+            background: var(--color-bg);
+            border: 1px solid #e0e0e0;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--color-text);
+            font-weight: 500;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .skill-category {
+            background: white;
+            padding: 2rem;
+            border-radius: 4px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+
+        .skill-category-title {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .skill-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--color-accent);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .skill-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .skill-list li {
+            color: var(--color-text-light);
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .skill-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--color-accent);
+            font-weight: bold;
+        }
+
+        /* Why Me Section */
+        .why-me {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            color: var(--color-bg);
+        }
+
+        .why-me .section-label {
+            color: var(--color-accent);
+        }
+
+        .why-me .section-title {
+            color: var(--color-bg);
+        }
+
+        .why-me .section-description {
+            color: rgba(255,255,255,0.9);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .why-item {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .why-number {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--color-accent);
+            margin-bottom: 1rem;
+            line-height: 1;
+        }
+
+        .why-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: var(--color-bg);
+        }
+
+        .why-text {
+            color: rgba(255,255,255,0.85);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: white;
+            text-align: center;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 2.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--color-text-light);
+            font-weight: 600;
+        }
+
+        .contact-value {
+            font-size: 1.1rem;
+            color: var(--color-primary);
+            font-weight: 500;
+        }
+
+        .contact-value a {
+            color: var(--color-primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-value a:hover {
+            color: var(--color-accent);
+        }
+
+        /* Footer */
+        footer {
+            padding: 2rem;
+            text-align: center;
+            background: var(--color-primary);
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .section {
+                padding: 4rem 1.5rem;
+            }
+
+            .hero {
+                min-height: 90vh;
+            }
+
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                gap: 2rem;
+            }
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-label">Comunicación Audiovisual & Contenido Digital</div>
+            <h1>Paz Najle</h1>
+            <p class="hero-subtitle">
+                8+ años creando contenido audiovisual para educación, cultura y marcas. 
+                Especializada en traducir ideas complejas en piezas visuales que conectan y comunican.
+            </p>
+            <div class="hero-cta">
+                <a href="#experiencia" class="btn btn-primary">Ver Experiencia</a>
+                <a href="#contacto" class="btn btn-secondary">Contacto</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experiencia" class="section">
+        <div class="section-header reveal">
+            <div class="section-label">Trayectoria Profesional</div>
+            <h2 class="section-title">Experiencia Destacada</h2>
+            <p class="section-description">
+                Mi experiencia combina la producción audiovisual con la comunicación educativa y digital, 
+                con especial enfoque en contenido para plataformas de aprendizaje y redes sociales.
+            </p>
+        </div>
+
+        <div class="experience-grid">
+            <div class="experience-card">
+                <div class="experience-header">
+                    <div>
+                        <h3 class="experience-role">Content & Communication Specialist</h3>
+                        <div class="experience-company">Freelance / Proyectos Gastronómicos</div>
+                    </div>
+                    <div class="experience-period">2017 - 2025</div>
+                </div>
+                <p class="experience-description">
+                    Desarrollo de contenidos audiovisuales y comunicación digital para marcas, proyectos culturales y gastronómicos. 
+                    Creación de contenido visual para redes sociales, dirección creativa y producción de shootings promocionales. 
+                    Trabajo remoto para España y Argentina.
+                </p>
+                <div class="experience-tags">
+                    <span class="tag">Gestión de Contenidos</span>
+                    <span class="tag">Comunicación Digital</span>
+                    <span class="tag">Producción Audiovisual</span>
+                    <span class="tag">Dirección Creativa</span>
+                    <span class="tag">Redes Sociales</span>
+                </div>
+            </div>
+
+            <div class="experience-card">
+                <div class="experience-header">
+                    <div>
+                        <h3 class="experience-role">Productora de Contenidos Audiovisuales Educativos</h3>
+                        <div class="experience-company">Universidad Nacional de Córdoba</div>
+                    </div>
+                    <div class="experience-period">2018 - 2022</div>
+                </div>
+                <p class="experience-description">
+                    Creación de contenidos educativos audiovisuales para el Campus Virtual. 
+                    Participación en todas las etapas: preproducción, producción, postproducción y edición. 
+                    Adaptación de contenidos académicos al lenguaje audiovisual para plataformas OpenEDX.
+                </p>
+                <div class="experience-tags">
+                    <span class="tag">Contenido Educativo</span>
+                    <span class="tag">E-learning</span>
+                    <span class="tag">Diseño Instruccional</span>
+                    <span class="tag">Postproducción</span>
+                    <span class="tag">Edición de Video</span>
+                </div>
+            </div>
+
+            <div class="experience-card">
+                <div class="experience-header">
+                    <div>
+                        <h3 class="experience-role">Asistente Docente - Comunicación Audiovisual</h3>
+                        <div class="experience-company">Universidad Blas Pascal</div>
+                    </div>
+                    <div class="experience-period">2021 - 2022</div>
+                </div>
+                <p class="experience-description">
+                    Asistencia docente en "Taller de Realización de Vídeos" para las carreras de Comunicación Audiovisual, 
+                    Periodismo y Publicidad. Apoyo en clases prácticas y acompañamiento en procesos de producción audiovisual.
+                </p>
+                <div class="experience-tags">
+                    <span class="tag">Enseñanza</span>
+                    <span class="tag">Tutoría</span>
+                    <span class="tag">Producción Audiovisual</span>
+                </div>
+            </div>
+
+            <div class="experience-card">
+                <div class="experience-header">
+                    <div>
+                        <h3 class="experience-role">Creador de Contenidos</h3>
+                        <div class="experience-company">Municipalidad de Villa Allende</div>
+                    </div>
+                    <div class="experience-period">2017 - 2021</div>
+                </div>
+                <p class="experience-description">
+                    Responsable del área audiovisual de la Secretaría de Comunicación y Prensa. 
+                    Gestión y producción de contenidos audiovisuales y gráficos para proyectos culturales e institucionales. 
+                    Desarrollo de piezas de comunicación para difusión de actividades.
+                </p>
+                <div class="experience-tags">
+                    <span class="tag">Comunicación Institucional</span>
+                    <span class="tag">Contenido Cultural</span>
+                    <span class="tag">Gestión de Proyectos</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section">
+        <div class="section-header reveal">
+            <div class="section-label">Competencias</div>
+            <h2 class="section-title">Skills & Herramientas</h2>
+        </div>
+
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h3 class="skill-category-title">
+                    <span class="skill-icon"></span>
+                    Herramientas Audiovisuales
+                </h3>
+                <ul class="skill-list">
+                    <li>Adobe Premiere Pro</li>
+                    <li>After Effects</li>
+                    <li>CapCut / Edición para RRSS</li>
+                    <li>Producción multicámara</li>
+                    <li>Edición de audio</li>
+                </ul>
+            </div>
+
+            <div class="skill-category">
+                <h3 class="skill-category-title">
+                    <span class="skill-icon"></span>
+                    Diseño & Creatividad
+                </h3>
+                <ul class="skill-list">
+                    <li>Canva / Figma</li>
+                    <li>Diseño gráfico para RRSS</li>
+                    <li>Dirección creativa</li>
+                    <li>Storytelling visual</li>
+                    <li>Identidad de marca</li>
+                </ul>
+            </div>
+
+            <div class="skill-category">
+                <h3 class="skill-category-title">
+                    <span class="skill-icon"></span>
+                    Contenido Digital
+                </h3>
+                <ul class="skill-list">
+                    <li>Estrategia de contenidos</li>
+                    <li>Instagram, TikTok, YouTube</li>
+                    <li>Reels & Shorts</li>
+                    <li>Copywriting</li>
+                    <li>Análisis de métricas</li>
+                </ul>
+            </div>
+
+            <div class="skill-category">
+                <h3 class="skill-category-title">
+                    <span class="skill-icon"></span>
+                    Producción & Gestión
+                </h3>
+                <ul class="skill-list">
+                    <li>Preproducción & planificación</li>
+                    <li>Gestión de equipos</li>
+                    <li>Shooting & dirección</li>
+                    <li>Entorno colaborativo (Drive, SharePoint)</li>
+                    <li>Microsoft Office 365</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Me Section -->
+    <section class="why-me section">
+        <div class="section-header reveal">
+            <div class="section-label">¿Por qué yo?</div>
+            <h2 class="section-title">Lo que aporto</h2>
+            <p class="section-description">
+                Mi experiencia única en contenido educativo universitario me permite entender 
+                cómo comunicar conceptos complejos de forma clara, atractiva y efectiva.
+            </p>
+        </div>
+
+        <div class="why-grid">
+            <div class="why-item">
+                <div class="why-number">8+</div>
+                <h3 class="why-title">Años de Experiencia</h3>
+                <p class="why-text">
+                    En producción audiovisual, contenido digital y comunicación para educación y cultura
+                </p>
+            </div>
+
+            <div class="why-item">
+                <div class="why-number">360°</div>
+                <h3 class="why-title">Visión Completa</h3>
+                <p class="why-text">
+                    Desde la conceptualización hasta la postproducción, manejo todas las fases del proceso creativo
+                </p>
+            </div>
+
+            <div class="why-item">
+                <div class="why-number">✓</div>
+                <h3 class="why-title">Sector Educativo</h3>
+                <p class="why-text">
+                    4 años creando contenido educativo para universidad + experiencia docente.
+                </p>
+            </div>
+
+            <div class="why-item">
+                <div class="why-number">⚡</div>
+                <h3 class="why-title">Adaptabilidad Digital</h3>
+                <p class="why-text">
+                    Experta en formatos actuales para redes sociales: reels, stories, shorts y contenido que genera engagement
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="contact section">
+        <div class="section-header reveal">
+            <div class="section-label">Hablemos</div>
+            <h2 class="section-title">Contacto</h2>
+            <p class="section-description">
+                ¿Un proyecto en mente? Estoy disponible para colaboraciones y nuevas oportunidades en Barcelona.
+            </p>
+        </div>
+
+        <div class="contact-info">
+            <div class="contact-item">
+                <div class="contact-label">Email</div>
+                <div class="contact-value"><a href="mailto:paznajle@email.com">paznajle@email.com</a></div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-label">LinkedIn</div>
+                <div class="contact-value"><a href="https://www.linkedin.com/in/paz-najle-94845a144/" target="_blank">Paz Najle</a></div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-label">Ubicación</div>
+                <div class="contact-value">Barcelona, España</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Paz Najle - Portfolio Audiovisual & Comunicación Digital</p>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
