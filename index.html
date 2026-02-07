@@ -3,18 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Paz Najle - Contenido Audiovisual & Comunicación Digital</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <title>Paz Najle - Portfolio Audiovisual & Comunicación Digital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --color-primary: #1a1a1a;
-            --color-accent: #d4af37;
-            --color-secondary: #6b4e71;
-            --color-bg: #fdfbf7;
+            --color-accent: #c17b5f;
+            --color-secondary: #7a6a5d;
+            --color-bg: #faf8f5;
             --color-text: #2a2a2a;
-            --color-text-light: #6a6a6a;
+            --color-text-light: #666;
+            --color-border: #e5e0d8;
             --font-display: 'Playfair Display', serif;
-            --font-body: 'Work Sans', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
         }
 
         * {
@@ -27,7 +28,7 @@
             font-family: var(--font-body);
             background: var(--color-bg);
             color: var(--color-text);
-            line-height: 1.7;
+            line-height: 1.6;
             overflow-x: hidden;
         }
 
@@ -38,56 +39,77 @@
             align-items: center;
             justify-content: center;
             position: relative;
-            padding: 2rem;
-            background: linear-gradient(135deg, #fdfbf7 0%, #f5f1e8 100%);
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, #faf8f5 0%, #f0ebe3 100%);
+            overflow: hidden;
         }
 
         .hero::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: 
-                radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(107, 78, 113, 0.08) 0%, transparent 50%);
-            pointer-events: none;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(193, 123, 95, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(122, 106, 93, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 25s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-30px, 30px) rotate(5deg); }
         }
 
         .hero-content {
-            max-width: 900px;
+            max-width: 1000px;
             z-index: 1;
-            animation: fadeInUp 1s ease-out;
+            text-align: center;
         }
 
         .hero-label {
-            font-size: 0.85rem;
-            letter-spacing: 0.3em;
+            font-size: 0.9rem;
+            letter-spacing: 0.25em;
             text-transform: uppercase;
-            color: var(--color-secondary);
-            margin-bottom: 1.5rem;
-            font-weight: 500;
+            color: var(--color-accent);
+            margin-bottom: 2rem;
+            font-weight: 600;
             opacity: 0;
             animation: fadeInUp 0.8s ease-out 0.2s forwards;
         }
 
         .hero h1 {
             font-family: var(--font-display);
-            font-size: clamp(2.5rem, 7vw, 5rem);
-            font-weight: 700;
-            line-height: 1.1;
-            margin-bottom: 2rem;
+            font-size: clamp(3rem, 8vw, 6.5rem);
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 1.5rem;
             color: var(--color-primary);
             opacity: 0;
             animation: fadeInUp 0.8s ease-out 0.4s forwards;
         }
 
         .hero-subtitle {
-            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            font-size: clamp(1.15rem, 2.5vw, 1.5rem);
             color: var(--color-text-light);
-            margin-bottom: 2.5rem;
-            font-weight: 300;
+            margin-bottom: 3rem;
+            font-weight: 400;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
             opacity: 0;
             animation: fadeInUp 0.8s ease-out 0.6s forwards;
         }
@@ -96,30 +118,48 @@
             display: flex;
             gap: 1.5rem;
             flex-wrap: wrap;
+            justify-content: center;
             opacity: 0;
             animation: fadeInUp 0.8s ease-out 0.8s forwards;
         }
 
         .btn {
-            padding: 1rem 2.5rem;
+            padding: 1.1rem 2.8rem;
             text-decoration: none;
-            font-weight: 500;
-            border-radius: 2px;
-            transition: all 0.3s ease;
+            font-weight: 600;
+            border-radius: 3px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             display: inline-block;
             font-size: 0.95rem;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.03em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
         }
 
         .btn-primary {
             background: var(--color-primary);
             color: var(--color-bg);
+            box-shadow: 0 4px 20px rgba(26, 26, 26, 0.15);
         }
 
         .btn-primary:hover {
-            background: var(--color-secondary);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(26, 26, 26, 0.25);
         }
 
         .btn-secondary {
@@ -131,108 +171,109 @@
         .btn-secondary:hover {
             background: var(--color-primary);
             color: var(--color-bg);
+            transform: translateY(-3px);
         }
 
         /* Section Styles */
         .section {
-            padding: 6rem 2rem;
-            max-width: 1200px;
+            padding: 7rem 2rem;
+            max-width: 1400px;
             margin: 0 auto;
         }
 
         .section-header {
-            margin-bottom: 4rem;
+            margin-bottom: 5rem;
             text-align: center;
         }
 
         .section-label {
-            font-size: 0.8rem;
-            letter-spacing: 0.3em;
+            font-size: 0.85rem;
+            letter-spacing: 0.25em;
             text-transform: uppercase;
             color: var(--color-accent);
             margin-bottom: 1rem;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .section-title {
             font-family: var(--font-display);
-            font-size: clamp(2rem, 4vw, 3rem);
+            font-size: clamp(2.5rem, 5vw, 4rem);
             font-weight: 700;
             color: var(--color-primary);
             margin-bottom: 1.5rem;
+            line-height: 1.15;
         }
 
         .section-description {
-            font-size: 1.1rem;
+            font-size: 1.15rem;
             color: var(--color-text-light);
-            max-width: 700px;
+            max-width: 750px;
             margin: 0 auto;
             line-height: 1.8;
         }
 
-        /* Experience Timeline */
-        .experience-grid {
+        /* Portfolio Grid */
+        .portfolio-grid {
             display: grid;
-            gap: 3rem;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
         }
 
-        .experience-card {
+        .portfolio-item {
             background: white;
-            padding: 2.5rem;
-            border-radius: 4px;
-            border-left: 4px solid var(--color-accent);
-            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-            transition: all 0.3s ease;
-            opacity: 0;
-            animation: fadeInUp 0.6s ease-out forwards;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
         }
 
-        .experience-card:nth-child(1) { animation-delay: 0.1s; }
-        .experience-card:nth-child(2) { animation-delay: 0.2s; }
-        .experience-card:nth-child(3) { animation-delay: 0.3s; }
-        .experience-card:nth-child(4) { animation-delay: 0.4s; }
-
-        .experience-card:hover {
-            transform: translateX(10px);
-            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        .portfolio-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
         }
 
-        .experience-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: start;
-            margin-bottom: 1rem;
-            flex-wrap: wrap;
-            gap: 1rem;
+        .portfolio-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        .experience-role {
+        .portfolio-item:hover .portfolio-image {
+            transform: scale(1.05);
+        }
+
+        .portfolio-content {
+            padding: 2rem;
+        }
+
+        .portfolio-category {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--color-accent);
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+
+        .portfolio-title {
             font-family: var(--font-display);
-            font-size: 1.4rem;
+            font-size: 1.5rem;
             font-weight: 600;
             color: var(--color-primary);
+            margin-bottom: 0.8rem;
         }
 
-        .experience-period {
-            font-size: 0.9rem;
+        .portfolio-description {
             color: var(--color-text-light);
-            font-weight: 500;
-        }
-
-        .experience-company {
-            font-size: 1rem;
-            color: var(--color-secondary);
-            margin-bottom: 1rem;
-            font-weight: 500;
-        }
-
-        .experience-description {
-            color: var(--color-text-light);
-            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
             line-height: 1.7;
+            margin-bottom: 1.2rem;
         }
 
-        .experience-tags {
+        .portfolio-tags {
             display: flex;
             flex-wrap: wrap;
             gap: 0.5rem;
@@ -241,153 +282,175 @@
         .tag {
             padding: 0.4rem 1rem;
             background: var(--color-bg);
-            border: 1px solid #e0e0e0;
+            border: 1px solid var(--color-border);
             border-radius: 20px;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             color: var(--color-text);
             font-weight: 500;
         }
 
-        /* Skills Section */
-        .skills-grid {
+        /* Experience Section */
+        .experience-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .skill-category {
-            background: white;
-            padding: 2rem;
-            border-radius: 4px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-        }
-
-        .skill-category-title {
-            font-family: var(--font-display);
-            font-size: 1.3rem;
-            font-weight: 600;
-            color: var(--color-primary);
-            margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.7rem;
-        }
-
-        .skill-icon {
-            width: 24px;
-            height: 24px;
-            background: var(--color-accent);
-            border-radius: 50%;
-            display: inline-block;
-        }
-
-        .skill-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 0.8rem;
-        }
-
-        .skill-list li {
-            color: var(--color-text-light);
-            padding-left: 1.5rem;
-            position: relative;
-        }
-
-        .skill-list li::before {
-            content: '→';
-            position: absolute;
-            left: 0;
-            color: var(--color-accent);
-            font-weight: bold;
-        }
-
-        /* Why Me Section */
-        .why-me {
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
-            color: var(--color-bg);
-        }
-
-        .why-me .section-label {
-            color: var(--color-accent);
-        }
-
-        .why-me .section-title {
-            color: var(--color-bg);
-        }
-
-        .why-me .section-description {
-            color: rgba(255,255,255,0.9);
-        }
-
-        .why-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 2.5rem;
             margin-top: 3rem;
         }
 
-        .why-item {
+        .experience-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 6px;
+            border-left: 5px solid var(--color-accent);
+            box-shadow: 0 4px 25px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+        }
+
+        .experience-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 35px rgba(0,0,0,0.1);
+            border-left-width: 8px;
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .experience-role {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            line-height: 1.3;
+        }
+
+        .experience-period {
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+            font-weight: 600;
+            background: var(--color-bg);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+        }
+
+        .experience-company {
+            font-size: 1.1rem;
+            color: var(--color-accent);
+            margin-bottom: 1.2rem;
+            font-weight: 600;
+        }
+
+        .experience-description {
+            color: var(--color-text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #3a3a3a 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(193, 123, 95, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-item {
             text-align: center;
             padding: 2rem;
         }
 
-        .why-number {
+        .stat-number {
             font-family: var(--font-display);
-            font-size: 3.5rem;
-            font-weight: 700;
+            font-size: 4.5rem;
+            font-weight: 900;
             color: var(--color-accent);
             margin-bottom: 1rem;
             line-height: 1;
         }
 
-        .why-title {
-            font-size: 1.2rem;
+        .stat-label {
+            font-size: 1.3rem;
             font-weight: 600;
             margin-bottom: 0.8rem;
-            color: var(--color-bg);
+            color: white;
         }
 
-        .why-text {
-            color: rgba(255,255,255,0.85);
+        .stat-description {
+            color: rgba(255,255,255,0.8);
             font-size: 0.95rem;
             line-height: 1.6;
         }
 
         /* Contact Section */
-        .contact {
+        .contact-section {
             background: white;
-            text-align: center;
         }
 
-        .contact-info {
-            display: flex;
-            justify-content: center;
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 3rem;
-            flex-wrap: wrap;
-            margin-top: 2.5rem;
+            margin-top: 3rem;
         }
 
-        .contact-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.5rem;
+        .contact-card {
+            text-align: center;
+            padding: 2.5rem;
+            background: var(--color-bg);
+            border-radius: 6px;
+            border: 2px solid var(--color-border);
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            border-color: var(--color-accent);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
         }
 
         .contact-label {
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             text-transform: uppercase;
             letter-spacing: 0.2em;
             color: var(--color-text-light);
-            font-weight: 600;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
         }
 
         .contact-value {
-            font-size: 1.1rem;
+            font-size: 1.2rem;
             color: var(--color-primary);
-            font-weight: 500;
+            font-weight: 600;
         }
 
         .contact-value a {
@@ -402,23 +465,34 @@
 
         /* Footer */
         footer {
-            padding: 2rem;
+            padding: 3rem 2rem;
             text-align: center;
             background: var(--color-primary);
             color: rgba(255,255,255,0.7);
-            font-size: 0.9rem;
+            font-size: 0.95rem;
         }
 
         /* Animations */
         @keyframes fadeInUp {
             from {
                 opacity: 0;
-                transform: translateY(30px);
+                transform: translateY(40px);
             }
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         /* Responsive */
@@ -427,29 +501,57 @@
                 padding: 4rem 1.5rem;
             }
 
-            .hero {
-                min-height: 90vh;
-            }
-
-            .why-grid {
+            .portfolio-grid {
                 grid-template-columns: 1fr;
             }
 
-            .contact-info {
+            .experience-card {
+                padding: 2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
                 gap: 2rem;
+            }
+
+            .hero {
+                padding: 2rem 1.5rem;
+                min-height: 85vh;
             }
         }
 
-        /* Scroll reveal */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease;
+        /* Video Indicator */
+        .video-indicator {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0,0,0,0.75);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
         }
 
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
+        .portfolio-item {
+            position: relative;
+        }
+
+        .external-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--color-accent);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: 0.8rem;
+            transition: gap 0.3s ease;
+        }
+
+        .external-link:hover {
+            gap: 0.8rem;
         }
     </style>
 </head>
@@ -460,42 +562,279 @@
             <div class="hero-label">Comunicación Audiovisual & Contenido Digital</div>
             <h1>Paz Najle</h1>
             <p class="hero-subtitle">
-                8+ años creando contenido audiovisual para educación, cultura y marcas. 
-                Especializada en traducir ideas complejas en piezas visuales que conectan y comunican.
+                Más de 8 años transformando ideas en contenido visual que conecta. 
+                Especializada en producción audiovisual, branding y contenido digital para educación, cultura y marcas.
             </p>
             <div class="hero-cta">
-                <a href="#experiencia" class="btn btn-primary">Ver Experiencia</a>
+                <a href="#proyectos" class="btn btn-primary">Ver Proyectos</a>
                 <a href="#contacto" class="btn btn-secondary">Contacto</a>
             </div>
         </div>
     </section>
 
-    <!-- Experience Section -->
-    <section id="experiencia" class="section">
+    <!-- Portfolio Section -->
+    <section id="proyectos" class="section">
         <div class="section-header reveal">
-            <div class="section-label">Trayectoria Profesional</div>
-            <h2 class="section-title">Experiencia Destacada</h2>
+            <div class="section-label">Portfolio</div>
+            <h2 class="section-title">Proyectos Destacados</h2>
             <p class="section-description">
-                Mi experiencia combina la producción audiovisual con la comunicación educativa y digital, 
-                con especial enfoque en contenido para plataformas de aprendizaje y redes sociales.
+                Una selección de trabajos que abarcan branding, producción audiovisual, 
+                contenido educativo y gestión de redes sociales para diversos sectores.
+            </p>
+        </div>
+
+        <div class="portfolio-grid">
+            <!-- Contenido Educativo UNC -->
+            <div class="portfolio-item reveal">
+                <div class="video-indicator">🎬 VIDEO</div>
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='280' viewBox='0 0 400 280'%3E%3Crect fill='%236b4e71' width='400' height='280'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='24' fill='white'%3EFormación en Género%3C/text%3E%3C/svg%3E" alt="Contenido Educativo UNC" class="portfolio-image">
+                <div class="portfolio-content">
+                    <div class="portfolio-category">Contenido Educativo</div>
+                    <h3 class="portfolio-title">Formación en Género y Violencias</h3>
+                    <p class="portfolio-description">
+                        Producción completa del curso para Universidad Nacional de Córdoba: motion graphics, 
+                        postproducción, locución y edición final.
+                    </p>
+                    <div class="portfolio-tags">
+                        <span class="tag">Motion Graphics</span>
+                        <span class="tag">Postproducción</span>
+                        <span class="tag">E-learning</span>
+                    </div>
+                    <a href="https://campusvirtual.unc.edu.ar/producto/formacion-para-todo-publico-en-genero-y-abordaje-de-violencias/" target="_blank" class="external-link">Ver curso →</a>
+                </div>
+            </div>
+
+            <!-- Jardinería Vertical -->
+            <div class="portfolio-item reveal">
+                <div class="video-indicator">🎬 VIDEO</div>
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='280' viewBox='0 0 400 280'%3E%3Crect fill='%235a8f5a' width='400' height='280'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='22' fill='white'%3EJardinería Vertical%3C/text%3E%3C/svg%3E" alt="Jardinería Vertical" class="portfolio-image">
+                <div class="portfolio-content">
+                    <div class="portfolio-category">Producción Audiovisual</div>
+                    <h3 class="portfolio-title">Jardinería Vertical y Cuadros Vivos</h3>
+                    <p class="portfolio-description">
+                        Filmación completa, dirección, edición y postproducción para curso educativo de la UNC.
+                    </p>
+                    <div class="portfolio-tags">
+                        <span class="tag">Producción 360°</span>
+                        <span class="tag">Dirección</span>
+                        <span class="tag">Edición</span>
+                    </div>
+                    <a href="https://campusvirtual.unc.edu.ar/producto/jardineria-vertical-y-cuadros-vivos/" target="_blank" class="external-link">Ver curso →</a>
+                </div>
+            </div>
+
+            <!-- Confección de Indumentaria -->
+            <div class="portfolio-item reveal">
+                <div class="video-indicator">🎬 VIDEO</div>
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='280' viewBox='0 0 400 280'%3E%3Crect fill='%23d4af37' width='400' height='280'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='20' fill='white'%3EConfección de Ropa%3C/text%3E%3C/svg%3E" alt="Confección" class="portfolio-image">
+                <div class="portfolio-content">
+                    <div class="portfolio-category">Producción Audiovisual</div>
+                    <h3 class="portfolio-title">Confección y Reciclado de Indumentaria</h3>
+                    <p class="portfolio-description">
+                        Filmación, edición y postproducción completa para curso educativo universitario.
+                    </p>
+                    <div class="portfolio-tags">
+                        <span class="tag">Filmación</span>
+                        <span class="tag">Edición</span>
+                        <span class="tag">Postproducción</span>
+                    </div>
+                    <a href="https://campusvirtual.unc.edu.ar/producto/confeccion-arreglos-y-reciclado-de-indumentaria/" target="_blank" class="external-link">Ver curso →</a>
+                </div>
+            </div>
+
+            <!-- Beso a Beso -->
+            <div class="portfolio-item reveal">
+                <img src="LOGO-APLICACIONES.jpg" alt="Beso a Beso Branding" class="portfolio-image">
+                <div class="portfolio-content">
+                    <div class="portfolio-category">Branding & Identidad Visual</div>
+                    <h3 class="portfolio-title">Beso a Beso - Heladería</h3>
+                    <p class="portfolio-description">
+                        Desarrollo de identidad de marca completa: logo, aplicaciones, señalética y adaptaciones para diferentes soportes.
+                    </p>
+                    <div class="portfolio-tags">
+                        <span class="tag">Branding</span>
+                        <span class="tag">Diseño de Logo</span>
+                        <span class="tag">Identidad Visual</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HUMO -->
+            <div class="portfolio-item reveal">
+                <img src="insta.jpg" alt="HUMO Parrilla" class="portfolio-image">
+                <div class="portfolio-content">
+                    <div class="portfolio-category">Branding & Redes Sociales</div>
+                    <h3 class="portfolio-title">HUMO - Parrilla y Milanesas</h3>
+                    <p class="portfolio-description">
+                        Desarrollo de identidad de marca y contenido para redes sociales. Diseño de piezas promocionales y comunicación digital.
+                    </p>
+                    <div class="portfolio-tags">
+                        <span class="tag">Branding</span>
+                        <span class="tag">Stories</span>
+                        <span class="tag">Contenido Digital</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Austral Food Co -->
+            <div class="portfolio-item reveal">
+                <div class="video-indicator">🎬 VIDEO</div>
+                <img src="ig_1_Mesa_de_trabajo_1.jpg" alt="Austral Food Co" class="portfolio-image">
+                <div class="portfolio-content">
+                    <div class="portfolio-category">Proyecto Gastronómico</div>
+                    <h3 class="portfolio-title">Austral Food Co. - Mallorca</h3>
+                    <p class="portfolio-description">
+                        Creación de contenido audiovisual y visual para proyecto gastronómico en Mallorca. 
+                        Producción de reels y contenido para Instagram.
+                    </p>
+                    <div class="portfolio-tags">
+                        <span class="tag">Contenido Audiovisual</span>
+                        <span class="tag">Reels</span>
+                        <span class="tag">Food Content</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Awkan Café -->
+            <div class="portfolio-item reveal">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='280' viewBox='0 0 400 280'%3E%3Crect fill='%238b7355' width='400' height='280'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='24' fill='white'%3EAwkan Café%3C/text%3E%3C/svg%3E" alt="Awkan Café" class="portfolio-image">
+                <div class="portfolio-content">
+                    <div class="portfolio-category">Dirección Creativa & Branding</div>
+                    <h3 class="portfolio-title">Awkan Café</h3>
+                    <p class="portfolio-description">
+                        Dirección creativa completa para shooting fotográfico y desarrollo de branding integral para cafetería.
+                    </p>
+                    <div class="portfolio-tags">
+                        <span class="tag">Dirección Creativa</span>
+                        <span class="tag">Branding</span>
+                        <span class="tag">Shooting</span>
+                    </div>
+                    <a href="https://www.instagram.com/awkancafe/" target="_blank" class="external-link">Ver Instagram →</a>
+                </div>
+            </div>
+
+            <!-- Loliverabar -->
+            <div class="portfolio-item reveal">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='280' viewBox='0 0 400 280'%3E%3Crect fill='%23c17b5f' width='400' height='280'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='24' fill='white'%3ELoliverabar%3C/text%3E%3C/svg%3E" alt="Loliverabar" class="portfolio-image">
+                <div class="portfolio-content">
+                    <div class="portfolio-category">Gestión de Redes Sociales</div>
+                    <h3 class="portfolio-title">Loliverabar</h3>
+                    <p class="portfolio-description">
+                        Gestión completa de contenido para Instagram hasta diciembre 2024. Creación de contenido visual, 
+                        stories, reels y estrategia de comunicación.
+                    </p>
+                    <div class="portfolio-tags">
+                        <span class="tag">Community Management</span>
+                        <span class="tag">Creación de Contenido</span>
+                        <span class="tag">Instagram</span>
+                    </div>
+                    <a href="https://www.instagram.com/loliverabar/" target="_blank" class="external-link">Ver Instagram →</a>
+                </div>
+            </div>
+
+            <!-- Milanesería -->
+            <div class="portfolio-item reveal">
+                <img src="pepperoni.png" alt="Milanesería" class="portfolio-image">
+                <div class="portfolio-content">
+                    <div class="portfolio-category">Contenido para RRSS</div>
+                    <h3 class="portfolio-title">Milanesería by Popular</h3>
+                    <p class="portfolio-description">
+                        Adaptación de manual de marca con shooting propio. Creación de contenido visual para redes sociales 
+                        y piezas promocionales.
+                    </p>
+                    <div class="portfolio-tags">
+                        <span class="tag">Shooting</span>
+                        <span class="tag">Contenido RRSS</span>
+                        <span class="tag">Food Photography</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Deportes en Línea -->
+            <div class="portfolio-item reveal">
+                <img src="promo_dia_del_niño_2_Mesa_de_trabajo_1.jpg" alt="Deportes en Línea" class="portfolio-image">
+                <div class="portfolio-content">
+                    <div class="portfolio-category">Diseño Gráfico E-commerce</div>
+                    <h3 class="portfolio-title">Deportes en Línea</h3>
+                    <p class="portfolio-description">
+                        Diseño gráfico completo para tienda online de deportes. Creación de piezas promocionales, 
+                        banners y contenido para redes sociales.
+                    </p>
+                    <div class="portfolio-tags">
+                        <span class="tag">Diseño Gráfico</span>
+                        <span class="tag">E-commerce</span>
+                        <span class="tag">Promociones</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- El Mandarino -->
+            <div class="portfolio-item reveal">
+                <img src="logo.jpg" alt="El Mandarino" class="portfolio-image">
+                <div class="portfolio-content">
+                    <div class="portfolio-category">Identidad Visual Cultural</div>
+                    <h3 class="portfolio-title">El Mandarino - Espacio Teatral</h3>
+                    <p class="portfolio-description">
+                        Desarrollo de identidad visual y materiales gráficos para espacio cultural. 
+                        Diseño de entradas, señalética y comunicación.
+                    </p>
+                    <div class="portfolio-tags">
+                        <span class="tag">Branding Cultural</span>
+                        <span class="tag">Diseño Gráfico</span>
+                        <span class="tag">Materiales Impresos</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Municipalidad -->
+            <div class="portfolio-item reveal">
+                <div class="video-indicator">🎬 VIDEO</div>
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='280' viewBox='0 0 400 280'%3E%3Crect fill='%237a6a5d' width='400' height='280'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='20' fill='white'%3EContenido Institucional%3C/text%3E%3C/svg%3E" alt="Video Institucional" class="portfolio-image">
+                <div class="portfolio-content">
+                    <div class="portfolio-category">Producción Institucional</div>
+                    <h3 class="portfolio-title">Contenido Institucional Villa Allende</h3>
+                    <p class="portfolio-description">
+                        Producción de contenido audiovisual para la Municipalidad de Villa Allende. 
+                        Filmación, edición y postproducción.
+                    </p>
+                    <div class="portfolio-tags">
+                        <span class="tag">Video Institucional</span>
+                        <span class="tag">Producción</span>
+                        <span class="tag">Edición</span>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=FEL7AnegNQs" target="_blank" class="external-link">Ver video →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experiencia" class="section" style="background: white;">
+        <div class="section-header reveal">
+            <div class="section-label">Trayectoria</div>
+            <h2 class="section-title">Experiencia Profesional</h2>
+            <p class="section-description">
+                Más de 8 años trabajando en la intersección entre educación, cultura y comunicación digital.
             </p>
         </div>
 
         <div class="experience-grid">
-            <div class="experience-card">
+            <div class="experience-card reveal">
                 <div class="experience-header">
                     <div>
                         <h3 class="experience-role">Content & Communication Specialist</h3>
-                        <div class="experience-company">Freelance / Proyectos Gastronómicos</div>
+                        <div class="experience-company">Freelance · Profesional Independiente</div>
                     </div>
-                    <div class="experience-period">2017 - 2025</div>
+                    <div class="experience-period">Jun 2017 - Actualidad</div>
                 </div>
                 <p class="experience-description">
-                    Desarrollo de contenidos audiovisuales y comunicación digital para marcas, proyectos culturales y gastronómicos. 
-                    Creación de contenido visual para redes sociales, dirección creativa y producción de shootings promocionales. 
-                    Trabajo remoto para España y Argentina.
+                    Desarrollo de contenidos audiovisuales y comunicación digital para marcas, emprendimientos y proyectos 
+                    culturales, gastronómicos y comerciales. Creación de contenido visual para redes sociales, campañas 
+                    y comunicación de marca. Dirección creativa y producción de shootings, piezas promocionales y materiales 
+                    gráficos. Gestión integral de identidad visual y narrativa digital. Experiencia trabajando con diversos 
+                    rubros: cosmética, servicios profesionales, eventos, diseño de stands, proyectos culturales y marcas gastronómicas.
                 </p>
-                <div class="experience-tags">
+                <div class="portfolio-tags">
                     <span class="tag">Gestión de Contenidos</span>
                     <span class="tag">Comunicación Digital</span>
                     <span class="tag">Producción Audiovisual</span>
@@ -504,201 +843,185 @@
                 </div>
             </div>
 
-            <div class="experience-card">
-                <div class="experience-header">
-                    <div>
-                        <h3 class="experience-role">Productora de Contenidos Audiovisuales Educativos</h3>
-                        <div class="experience-company">Universidad Nacional de Córdoba</div>
-                    </div>
-                    <div class="experience-period">2018 - 2022</div>
-                </div>
-                <p class="experience-description">
-                    Creación de contenidos educativos audiovisuales para el Campus Virtual. 
-                    Participación en todas las etapas: preproducción, producción, postproducción y edición. 
-                    Adaptación de contenidos académicos al lenguaje audiovisual para plataformas OpenEDX.
-                </p>
-                <div class="experience-tags">
-                    <span class="tag">Contenido Educativo</span>
-                    <span class="tag">E-learning</span>
-                    <span class="tag">Diseño Instruccional</span>
-                    <span class="tag">Postproducción</span>
-                    <span class="tag">Edición de Video</span>
-                </div>
-            </div>
-
-            <div class="experience-card">
+            <div class="experience-card reveal">
                 <div class="experience-header">
                     <div>
                         <h3 class="experience-role">Asistente Docente - Comunicación Audiovisual</h3>
                         <div class="experience-company">Universidad Blas Pascal</div>
                     </div>
-                    <div class="experience-period">2021 - 2022</div>
+                    <div class="experience-period">Mar 2021 - Jul 2022</div>
                 </div>
                 <p class="experience-description">
-                    Asistencia docente en "Taller de Realización de Vídeos" para las carreras de Comunicación Audiovisual, 
-                    Periodismo y Publicidad. Apoyo en clases prácticas y acompañamiento en procesos de producción audiovisual.
+                    Asistencia docente en la materia "Taller de Realización de Vídeos" de las carreras de Comunicación 
+                    Audiovisual, Periodismo y Publicidad. Apoyo en clases prácticas y acompañamiento en procesos de 
+                    producción audiovisual.
                 </p>
-                <div class="experience-tags">
+                <div class="portfolio-tags">
                     <span class="tag">Enseñanza</span>
-                    <span class="tag">Tutoría</span>
+                    <span class="tag">Comunicación Audiovisual</span>
                     <span class="tag">Producción Audiovisual</span>
                 </div>
             </div>
 
-            <div class="experience-card">
+            <div class="experience-card reveal">
+                <div class="experience-header">
+                    <div>
+                        <h3 class="experience-role">Productora de Contenidos Audiovisuales Educativos</h3>
+                        <div class="experience-company">Universidad Nacional de Córdoba</div>
+                    </div>
+                    <div class="experience-period">Ene 2018 - Ene 2022</div>
+                </div>
+                <p class="experience-description">
+                    Creación de contenidos educativos audiovisuales para el Campus Virtual de la Universidad Nacional de Córdoba. 
+                    Participación en todas las etapas del proceso: preproducción, producción, postproducción y edición. 
+                    Adaptación de contenidos académicos al lenguaje audiovisual para plataformas OpenEDX y Campus Virtual.
+                </p>
+                <div class="portfolio-tags">
+                    <span class="tag">Contenido Educativo</span>
+                    <span class="tag">Producción Audiovisual</span>
+                    <span class="tag">E-learning</span>
+                    <span class="tag">Diseño Instruccional</span>
+                </div>
+            </div>
+
+            <div class="experience-card reveal">
                 <div class="experience-header">
                     <div>
                         <h3 class="experience-role">Creador de Contenidos</h3>
                         <div class="experience-company">Municipalidad de Villa Allende</div>
                     </div>
-                    <div class="experience-period">2017 - 2021</div>
+                    <div class="experience-period">Mar 2017 - Dic 2021</div>
                 </div>
                 <p class="experience-description">
-                    Responsable del área audiovisual de la Secretaría de Comunicación y Prensa. 
-                    Gestión y producción de contenidos audiovisuales y gráficos para proyectos culturales e institucionales. 
-                    Desarrollo de piezas de comunicación para difusión de actividades.
+                    Responsable del área audiovisual de la Secretaría de Comunicación y Prensa. Gestión y producción de 
+                    contenidos audiovisuales y gráficos para proyectos culturales e institucionales. Desarrollo de piezas 
+                    de comunicación para la difusión de actividades.
                 </p>
-                <div class="experience-tags">
+                <div class="portfolio-tags">
                     <span class="tag">Comunicación Institucional</span>
+                    <span class="tag">Producción Audiovisual</span>
                     <span class="tag">Contenido Cultural</span>
-                    <span class="tag">Gestión de Proyectos</span>
+                </div>
+            </div>
+
+            <div class="experience-card reveal">
+                <div class="experience-header">
+                    <div>
+                        <h3 class="experience-role">Ayudante de Producción</h3>
+                        <div class="experience-company">Película "Otra Madre" - Dir. Mariano Luque</div>
+                    </div>
+                    <div class="experience-period">Abr 2018 - May 2018</div>
+                </div>
+                <p class="experience-description">
+                    Asistencia de producción en largometraje cinematográfico. Apoyo en logística de rodaje y coordinación 
+                    de equipo técnico.
+                </p>
+                <div class="portfolio-tags">
+                    <span class="tag">Cine</span>
+                    <span class="tag">Producción</span>
+                </div>
+            </div>
+
+            <div class="experience-card reveal">
+                <div class="experience-header">
+                    <div>
+                        <h3 class="experience-role">Profesional de la Comunicación Cultural</h3>
+                        <div class="experience-company">Casa de la Cultura Villa Allende</div>
+                    </div>
+                    <div class="experience-period">May 2014 - Dic 2016</div>
+                </div>
+                <p class="experience-description">
+                    Producción de contenidos gráficos y audiovisuales para la difusión de actividades culturales. 
+                    Apoyo a la gestión de proyectos culturales desde el área de comunicación.
+                </p>
+                <div class="portfolio-tags">
+                    <span class="tag">Comunicación Cultural</span>
+                    <span class="tag">Producción de Contenidos</span>
+                    <span class="tag">Difusión Cultural</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Skills Section -->
-    <section class="section">
+    <!-- Stats Section -->
+    <section class="stats-section section">
         <div class="section-header reveal">
-            <div class="section-label">Competencias</div>
-            <h2 class="section-title">Skills & Herramientas</h2>
-        </div>
-
-        <div class="skills-grid">
-            <div class="skill-category">
-                <h3 class="skill-category-title">
-                    <span class="skill-icon"></span>
-                    Herramientas Audiovisuales
-                </h3>
-                <ul class="skill-list">
-                    <li>Adobe Premiere Pro</li>
-                    <li>After Effects</li>
-                    <li>CapCut / Edición para RRSS</li>
-                    <li>Producción multicámara</li>
-                    <li>Edición de audio</li>
-                </ul>
-            </div>
-
-            <div class="skill-category">
-                <h3 class="skill-category-title">
-                    <span class="skill-icon"></span>
-                    Diseño & Creatividad
-                </h3>
-                <ul class="skill-list">
-                    <li>Canva / Figma</li>
-                    <li>Diseño gráfico para RRSS</li>
-                    <li>Dirección creativa</li>
-                    <li>Storytelling visual</li>
-                    <li>Identidad de marca</li>
-                </ul>
-            </div>
-
-            <div class="skill-category">
-                <h3 class="skill-category-title">
-                    <span class="skill-icon"></span>
-                    Contenido Digital
-                </h3>
-                <ul class="skill-list">
-                    <li>Estrategia de contenidos</li>
-                    <li>Instagram, TikTok, YouTube</li>
-                    <li>Reels & Shorts</li>
-                    <li>Copywriting</li>
-                    <li>Análisis de métricas</li>
-                </ul>
-            </div>
-
-            <div class="skill-category">
-                <h3 class="skill-category-title">
-                    <span class="skill-icon"></span>
-                    Producción & Gestión
-                </h3>
-                <ul class="skill-list">
-                    <li>Preproducción & planificación</li>
-                    <li>Gestión de equipos</li>
-                    <li>Shooting & dirección</li>
-                    <li>Entorno colaborativo (Drive, SharePoint)</li>
-                    <li>Microsoft Office 365</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- Why Me Section -->
-    <section class="why-me section">
-        <div class="section-header reveal">
-            <div class="section-label">¿Por qué yo?</div>
+            <div class="section-label">En Números</div>
             <h2 class="section-title">Lo que aporto</h2>
-            <p class="section-description">
-                Mi experiencia única en contenido educativo universitario me permite entender 
-                cómo comunicar conceptos complejos de forma clara, atractiva y efectiva.
-            </p>
         </div>
 
-        <div class="why-grid">
-            <div class="why-item">
-                <div class="why-number">8+</div>
-                <h3 class="why-title">Años de Experiencia</h3>
-                <p class="why-text">
-                    En producción audiovisual, contenido digital y comunicación para educación y cultura
+        <div class="stats-grid">
+            <div class="stat-item reveal">
+                <div class="stat-number">8+</div>
+                <div class="stat-label">Años de Experiencia</div>
+                <p class="stat-description">
+                    En producción audiovisual, contenido digital y comunicación para educación, cultura y marcas
                 </p>
             </div>
 
-            <div class="why-item">
-                <div class="why-number">360°</div>
-                <h3 class="why-title">Visión Completa</h3>
-                <p class="why-text">
+            <div class="stat-item reveal">
+                <div class="stat-number">360°</div>
+                <div class="stat-label">Visión Completa</div>
+                <p class="stat-description">
                     Desde la conceptualización hasta la postproducción, manejo todas las fases del proceso creativo
                 </p>
             </div>
 
-            <div class="why-item">
-                <div class="why-number">✓</div>
-                <h3 class="why-title">Sector Educativo</h3>
-                <p class="why-text">
-                    4 años creando contenido educativo para universidad + experiencia docente.
+            <div class="stat-item reveal">
+                <div class="stat-number">4</div>
+                <div class="stat-label">Años en Educación</div>
+                <p class="stat-description">
+                    Experiencia creando contenido educativo para universidad + docencia = comprensión profunda del sector
                 </p>
             </div>
 
-            <div class="why-item">
-                <div class="why-number">⚡</div>
-                <h3 class="why-title">Adaptabilidad Digital</h3>
-                <p class="why-text">
-                    Experta en formatos actuales para redes sociales: reels, stories, shorts y contenido que genera engagement
+            <div class="stat-item reveal">
+                <div class="stat-number">⚡</div>
+                <div class="stat-label">Adaptabilidad Digital</div>
+                <p class="stat-description">
+                    Dominio de formatos actuales para redes sociales: reels, stories, shorts y contenido que genera engagement
                 </p>
             </div>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contacto" class="contact section">
+    <section id="contacto" class="contact-section section">
         <div class="section-header reveal">
-            <div class="section-label">Hablemos</div>
+            <div class="section-label">Conversemos</div>
             <h2 class="section-title">Contacto</h2>
             <p class="section-description">
                 ¿Un proyecto en mente? Estoy disponible para colaboraciones y nuevas oportunidades en Barcelona.
             </p>
         </div>
 
-        <div class="contact-info">
-            <div class="contact-item">
+        <div class="contact-grid">
+            <div class="contact-card reveal">
+                <div class="contact-icon">📧</div>
                 <div class="contact-label">Email</div>
-                <div class="contact-value"><a href="mailto:paznajle@email.com">paznajle@email.com</a></div>
+                <div class="contact-value">
+                    <a href="mailto:paznajle@gmail.com">paznajle@gmail.com</a>
+                </div>
             </div>
-            <div class="contact-item">
+
+            <div class="contact-card reveal">
+                <div class="contact-icon">📱</div>
+                <div class="contact-label">Teléfono</div>
+                <div class="contact-value">
+                    <a href="tel:+34684347141">+34 684 347 141</a>
+                </div>
+            </div>
+
+            <div class="contact-card reveal">
+                <div class="contact-icon">💼</div>
                 <div class="contact-label">LinkedIn</div>
-                <div class="contact-value"><a href="https://www.linkedin.com/in/paz-najle-94845a144/" target="_blank">Paz Najle</a></div>
+                <div class="contact-value">
+                    <a href="https://www.linkedin.com/in/paz-najle-94845a144/" target="_blank">Paz Najle</a>
+                </div>
             </div>
-            <div class="contact-item">
+
+            <div class="contact-card reveal">
+                <div class="contact-icon">📍</div>
                 <div class="contact-label">Ubicación</div>
                 <div class="contact-value">Barcelona, España</div>
             </div>
@@ -707,7 +1030,7 @@
 
     <!-- Footer -->
     <footer>
-        <p>© 2025 Paz Najle - Portfolio Audiovisual & Comunicación Digital</p>
+        <p>© 2025 Paz Najle · Portfolio Audiovisual & Comunicación Digital</p>
     </footer>
 
     <script>
@@ -724,8 +1047,8 @@
 
         // Scroll reveal animation
         const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
+            threshold: 0.15,
+            rootMargin: '0px 0px -80px 0px'
         };
 
         const observer = new IntersectionObserver((entries) => {
